@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全局 UI 规范 · Ant Design</title>
+<style>
+  :root {
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --ink: #172921;
+    --muted: #53675e;
+    --sheet: #fbfcf9;
+    --line: #dce4db;
+    --accent: #1b6249;
+    --tint: #e8f1e9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 20px; }
+  body { margin: 0; background: var(--sheet); color: var(--ink); font: 14px/22px var(--font-family); }
+  a { color: inherit; }
+  button, textarea { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1, h2, h3, p, figure { margin: 0; }
+  .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding-block: 12px; }
+  .identity { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .symbol { width: 19px; height: 19px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; transform: rotate(-10deg); }
+  .symbol i { background: var(--accent); border-radius: 2px; }
+  .symbol i:last-child { opacity: .35; }
+  nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover, footer a:hover { color: var(--accent); text-decoration: underline; }
+  .hero { background: #edf3eb; border-block: 1px solid var(--line); overflow: hidden; }
+  .hero-inner { min-height: 260px; padding-block: 48px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
+  .eyebrow { color: var(--accent); font: 12px/18px var(--mono); letter-spacing: .12em; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.14; letter-spacing: -.065em; font-weight: 700; margin-block: 10px 16px; }
+  .hero-desc { color: var(--muted); font-size: 15px; }
+  .hero-sample { width: clamp(184px, 28vw, 290px); height: 152px; display: grid; align-content: center; padding: 16px 24px; border-inline: 1px solid #b8cdbe; color: var(--accent); }
+  .hero-sample span { font: 10px/18px var(--mono); letter-spacing: .12em; }
+  .hero-sample b { display: block; font-size: 66px; font-weight: 600; letter-spacing: -.09em; line-height: 1.15; border-block: 1px dashed #a2bdab; white-space: nowrap; }
+  main { padding-block: 44px 64px; }
+  section + section { margin-top: 60px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+  .section-head h2 { font-size: 24px; line-height: 32px; font-weight: 650; }
+  .section-head p, .note { color: var(--muted); }
+  .panel { background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .font-stack { display: grid; gap: 4px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  code, .metrics { font-family: var(--mono); font-size: 12px; }
+  code { overflow-wrap: anywhere; }
+  .type-row { display: grid; grid-template-columns: 144px minmax(0, 1fr) minmax(166px, 27%); gap: 12px 16px; align-items: center; padding: 13px 20px; }
+  .type-row + .type-row { border-top: 1px solid var(--line); }
+  .type-label { font-weight: 600; }
+  .type-use { color: var(--muted); font-size: 12px; line-height: 18px; }
+  .metrics { color: var(--muted); }
+  .metrics b { display: block; color: var(--ink); font-weight: 500; }
+  .sample, .example { color: var(--text); }
+  .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .swatch { padding: 8px; }
+  .swatch-color { height: 42px; border: 1px solid #17292114; border-radius: 6px; background: var(--swatch); }
+  .swatch figcaption { padding: 7px 2px 2px; }
+  .swatch b { display: block; }
+  .swatch small { display: block; color: var(--muted); font-size: 12px; line-height: 18px; }
+  .scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 12px; }
+  .scale-item { display: grid; gap: 8px; padding: 12px 16px; }
+  .scale-item + .scale-item { border-left: 1px solid var(--line); }
+  .scale-track { background: var(--tint); height: 7px; }
+  .scale-track span { display: block; height: 100%; background: var(--accent); width: calc(100% * var(--value) / 32); }
+  .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .example-card { padding: 14px 16px 16px; }
+  .example-card figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .example-card figcaption b { font-weight: 600; }
+  .example-card figcaption code { color: var(--accent); white-space: nowrap; }
+  .example { padding: 13px 12px; min-height: 124px; border-radius: 6px; background: #f6f8f4; display: grid; align-content: center; }
+  .measure-v { height: var(--gap); width: 1px; margin-left: 9px; background: #65947d; position: relative; }
+  .measure-v::before, .measure-v::after { content: ""; position: absolute; left: -3px; width: 7px; height: 1px; background: #65947d; }
+  .measure-v::after { bottom: 0; }
+  .measure-h { display: inline-block; width: var(--gap); height: 8px; background: #65947d; clip-path: polygon(0 1px, 1px 1px, 1px 3px, calc(100% - 1px) 3px, calc(100% - 1px) 1px, 100% 1px, 100% 7px, calc(100% - 1px) 7px, calc(100% - 1px) 4px, 1px 4px, 1px 7px, 0 7px); }
+  .inline-demo { display: flex; align-items: center; }
+  .inline-demo svg { width: 16px; height: 16px; flex: none; }
+  .demo-stroke { width: 78%; height: 16px; border-radius: 3px; background: #e1ece3; }
+  .field { width: 100%; background: white; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; color: var(--text-secondary); }
+  .media { height: 40px; border-radius: 4px; background: repeating-linear-gradient(135deg, #dfede3 0 6px, #e9f1e9 6px 12px); }
+  .measure-box { padding: var(--gap); background: #e7f1e8; border: 1px dashed #7fa68f; border-radius: 6px; }
+  .note { margin-top: 12px; }
+  .prompt { padding: 16px; }
+  .prompt-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .prompt button { background: var(--accent); color: white; border: 0; padding: 7px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .prompt textarea { display: block; width: 100%; min-height: 320px; resize: vertical; padding: 12px; background: #f6f8f4; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-block: 16px 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  @media (max-width: 840px) {
+    .palette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 32px); }
+    .top { align-items: start; flex-direction: column; }
+    nav { gap: 8px 20px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
+    .hero-sample { height: 102px; }
+    .hero-sample b { font-size: 44px; }
+    main { padding-block: 28px 44px; }
+    section + section { margin-top: 40px; }
+    .section-head { display: grid; gap: 4px; }
+    .type-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px; }
+    .font-stack { padding-inline: 12px; }
+    .metrics b { display: inline; margin-right: 8px; }
+    .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scale-item { padding: 8px 4px; }
+    .scale-item code { font-size: 10px; white-space: nowrap; }
+    .examples { grid-template-columns: 1fr; }
+  }
+  @media print {
+    :root { print-color-adjust: exact; }
+    .top nav, .prompt button, textarea { display: none; }
+    section, figure, .type-row { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="identity"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>设计基础</div>
+  <nav aria-label="规范目录">
+    <a href="#typography">字体排版</a>
+    <a href="#colors">颜色角色</a>
+    <a href="#spacing">组合间距</a>
+    <a href="#rules">复制规范</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">ANT DESIGN · V0.1</p>
+      <h1>全局 UI 规范</h1>
+      <p class="hero-desc">浅色桌面后台的字体、颜色与间距样张。</p>
+    </div>
+    <div class="hero-sample" aria-hidden="true"><span>TYPE SPECIMEN</span><b>字 Aa</b><span>正文 14 / 22 PX</span></div>
+  </div>
+</div>
+<main class="wrap">
+  <section id="typography" aria-labelledby="type-heading">
+    <div class="section-head"><h2 id="type-heading">字体排版</h2><p>标题、说明和正文各按自己的角色取值。</p></div>
+    <div class="panel">
+      <div class="font-stack"><strong>系统无衬线字体</strong><code id="font-stack"></code></div>
+      <div id="type-rows"></div>
+    </div>
+    <p class="note">字号与行高以 px 计。示例按实际字号渲染。同类标题左对齐，正文换行由行高控制。</p>
+  </section>
+
+  <section id="colors" aria-labelledby="color-heading">
+    <div class="section-head"><h2 id="color-heading">颜色角色</h2><p>按用途取色。状态同时用文字表达。</p></div>
+    <div class="palette" id="palette"></div>
+  </section>
+
+  <section id="spacing" aria-labelledby="space-heading">
+    <div class="section-head"><h2 id="space-heading">组合间距</h2><p>绿色标线占据实际间距，可对照阅读。</p></div>
+    <div class="panel scale" id="scale" aria-label="间距档位"></div>
+    <div class="examples" id="examples"></div>
+    <p class="note">间距从元素盒边缘量起。原生 Ant Design 组件内部沿用主题，只在组合组件和组织内容时应用这些默认值。</p>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-heading">
+    <div class="section-head"><h2 id="rules-heading">给 AI 的实现规范</h2></div>
+    <div class="panel prompt">
+      <div class="prompt-tools"><span role="status" id="copy-status" class="note" style="margin-top:0">规则和上方样张使用同一组数值。</span><button type="button" id="copy">复制规范</button></div>
+      <textarea id="prompt" aria-label="可复制的 AI 实现规范" readonly spellcheck="false"></textarea>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Ant Design 参考</span>
+  <a href="https://ant.design/docs/spec/font-cn/">字体</a>
+  <a href="https://ant.design/docs/spec/layout-cn/">布局</a>
+  <a href="https://ant.design/docs/react/customize-theme-cn/">定制主题</a>
+</footer>
+<script>
+  const typography = {
+    page: ['页面标题', '工作区设置', '页面名称', 24, 32, 600, 'text'],
+    section: ['区块标题', '通知偏好', '页面内的独立区块', 20, 28, 600, 'text'],
+    group: ['小节标题', '邮件通知', '组内小节、卡片标题', 16, 24, 600, 'text'],
+    lead: ['页面说明', '管理工作区的成员、权限与通知规则。', '页面或区块简述', 14, 22, 400, 'text-secondary'],
+    body: ['正文', '你可以选择接收哪些通知，并随时调整偏好。', '正文、表单内容、表格数据', 14, 22, 400, 'text'],
+    label: ['正文强调', '接收内容', '字段标签、表头、正文重点', 14, 22, 600, 'text'],
+    meta: ['辅助文字', '上次修改于今天 10:30', '时间、计数、字段帮助', 12, 18, 400, 'text-tertiary']
+  };
+
+  const colors = {
+    primary: ['品牌主色', '#0958D9', '主操作、选中态', 'colorPrimary'],
+    link: ['链接文字', '#0958D9', '正文内链接', 'colorLink'],
+    text: ['主要文字', '#1F1F1F', '标题、正文、标签', 'colorText'],
+    'text-secondary': ['次要文字', '#595959', '页面及区块说明', 'colorTextSecondary'],
+    'text-tertiary': ['辅助文字', '#666666', '时间和提示', 'colorTextTertiary'],
+    'text-disabled': ['禁用文字', '#A6A6A6', '禁用控件', 'colorTextDisabled'],
+    layout: ['页面底色', '#F5F5F5', '页面画布', 'colorBgLayout'],
+    surface: ['内容底色', '#FFFFFF', '内容容器', 'colorBgContainer'],
+    border: ['边框', '#D9D9D9', '控件边界', 'colorBorder'],
+    split: ['分隔线', '#ECECEC', '内容分割', 'colorSplit'],
+    success: ['成功文字', '#237804', '成功状态', 'colorSuccessText'],
+    warning: ['警告文字', '#874D00', '警告状态', 'colorWarningText'],
+    error: ['错误文字', '#A8071A', '错误状态', 'colorErrorText']
+  };
+
+  const spacing = [4, 8, 12, 16, 24, 32];
+  const fontFamily = getComputedStyle(document.documentElement).getPropertyValue('--font-family').trim();
+  document.getElementById('font-stack').textContent = fontFamily;
+  for (const [key, [, value]] of Object.entries(colors)) {
+    document.documentElement.style.setProperty('--' + key, value);
+  }
+  const textStyle = ([, , , size, line, weight, color]) =>
+    `font-size:${size}px;line-height:${line}px;font-weight:${weight};color:var(--${color})`;
+  const sample = (role, value) => `<div style="${textStyle(typography[role])}">${value}</div>`;
+  const swatch = ([label, value, usage]) => `<figure class="panel swatch">
+    <div class="swatch-color" style="--swatch:${value}"></div>
+    <figcaption><b>${label}</b><code>${value}</code><small>${usage}</small></figcaption>
+  </figure>`;
+  const vertical = '<div class="measure-v" aria-hidden="true"></div>';
+  const horizontal = '<span class="measure-h" aria-hidden="true"></span>';
+  const block = '<div class="demo-stroke" aria-hidden="true"></div>';
+  const icon = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.4"/><path d="m5 8 2 2 4-4"/></svg>';
+
+  const combinations = [
+    ['页面标题 ↔ 页面说明', 8, sample('page', '工作区设置') + vertical + sample('lead', '管理成员与访问权限')],
+    ['区块标题 ↔ 区块说明', 4, sample('section', '通知偏好') + vertical + sample('lead', '更改提醒方式')],
+    ['小节或卡片标题 ↔ 简述', 4, sample('group', '邮件通知') + vertical + sample('lead', '通过邮件接收动态')],
+    ['图标 ↔ 文字', 8, `<div class="inline-demo">${icon}${horizontal}${sample('body', '设置已保存')}</div>`],
+    ['字段标签 ↔ 控件 / 控件 ↔ 帮助', 8, sample('label', '工作区名称') + vertical + '<div class="field">设计团队</div>' + vertical + sample('meta', '团队成员可见')],
+    ['正文段落 ↔ 正文段落', 12, sample('body', '选择你要接收的通知。') + vertical + sample('body', '偏好设置会立即生效。')],
+    ['图片 ↔ 标题或图注', 8, '<div class="media" aria-hidden="true"></div>' + vertical + sample('meta', '工作区封面预览')],
+    ['并排缩略图 ↔ 缩略图', 12, `<div class="inline-demo"><div class="media" style="flex:1"></div>${horizontal}<div class="media" style="flex:1"></div></div>`],
+    ['同组内容项 ↔ 同组内容项', 12, sample('body', '通知渠道') + vertical + sample('body', '通知频率')],
+    ['普通内容容器 ↔ 内部内容', 16, '<div class="measure-box">' + block + '</div>'],
+    ['同一页面的独立区块 ↔ 区块', 24, block + vertical + block],
+    ['主要内容区域 ↔ 主要内容区域', 32, block + vertical + block]
+  ];
+
+  document.getElementById('type-rows').innerHTML = Object.values(typography).map(role => {
+    const [label, preview, usage, size, line, weight, color] = role;
+    return `<div class="type-row">
+      <div><div class="type-label">${label}</div><div class="type-use">${usage}</div></div>
+      <div class="sample" style="${textStyle(role)}">${preview}</div>
+      <div class="metrics"><b>${size}px / ${line}px · ${weight}</b>${colors[color][0]} ${colors[color][1]}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('palette').innerHTML = Object.values(colors).map(swatch).join('');
+  document.getElementById('scale').innerHTML = spacing.map(value => `<div class="scale-item">
+    <code>${value} px</code><div class="scale-track" aria-hidden="true"><span style="--value:${value}"></span></div>
+  </div>`).join('');
+  document.getElementById('examples').innerHTML = combinations.map(([label, gap, demo]) =>
+    `<figure class="panel example-card"><figcaption><b>${label}</b><code>${gap} px</code></figcaption>
+      <div class="example" style="--gap:${gap}px">${demo}</div></figure>`).join('');
+
+  const themeTokens = Object.fromEntries([
+    ['fontFamily', fontFamily], ['fontSize', typography.body[3]],
+    ['lineHeight', Number((typography.body[4] / typography.body[3]).toFixed(6))],
+    ...Object.values(colors).map(([, value, , token]) => [token, value])
+  ]);
+  const prompt = document.getElementById('prompt');
+  prompt.value = [
+    '# 全局 UI 规范 v0.1',
+    '适用范围：基于 Ant Design 的浅色桌面后台。使用项目已有 Ant Design 组件与全局主题配置。页面结构由当前页面任务决定。',
+    '',
+    '## 字体与文字角色',
+    '字体栈：' + fontFamily,
+    '字号 / 行高为 px，第三项为字重。',
+    ...Object.values(typography).map(([label, , usage, size, line, weight, color]) =>
+      `- ${label}：${size} / ${line} · ${weight} · ${colors[color][0]} ${colors[color][1]}。用于${usage}。`),
+    '按文档结构使用语义化标题，再应用对应文字角色。用正文行高控制段内换行，用间距值控制独立文本块。',
+    '',
+    '## 颜色',
+    ...Object.values(colors).map(([label, value, usage, token]) => `- ${label}：${value}，用于${usage}（${token}）。`),
+    '状态同时用文字表达。禁用文字色仅用于禁用控件。根据实际背景检查文字对比度。',
+    '',
+    '## 间距',
+    '可用档位（px）：' + spacing.join(' / '),
+    ...combinations.map(([label, gap]) => `- ${label}：${gap}px。`),
+    '组合之间用 gap 或容器 padding 实现，从元素盒边缘量起。保留 Ant Design 组件内部的主题间距；组件级调整通过其公开 Token 或 API 实现。',
+    '',
+    '## Ant Design 主题配置',
+    '将以下键合入支持 Design Token 的 Ant Design ConfigProvider theme.token。标题与辅助文字的角色在项目的全局文字样式中实现。',
+    JSON.stringify(themeTokens, null, 2)
+  ].join('\n');
+
+  document.getElementById('copy').addEventListener('click', () => {
+    prompt.select();
+    const copied = document.execCommand('copy');
+    document.getElementById('copy-status').textContent = copied ? '已复制完整规范。' : '规范已选中，可用快捷键复制。';
+  });
+</script>
+</body>
+</html>

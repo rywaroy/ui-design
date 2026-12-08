@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H5 全局 UI 规范</title>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --ink: #172921; --quiet: #53675e; --sheet: #fbfcf9; --rule: #dce4db; --accent: #1b6249; --tint: #edf3eb;
+    --brand: #0958d9; --text: #1f1f1f; --secondary: #595959; --assist: #666; --disabled: #a6a6a6;
+    --surface: #fff; --canvas: #f5f5f5; --border: #d9d9d9; --split: #ececec;
+    --success: #237804; --warning: #874d00; --error: #a8071a; --strong-border: #898989;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 20px; }
+  body { margin: 0; font: 15px/24px var(--font); color: var(--ink); background: var(--sheet); }
+  h1, h2, h3, p, figure { margin: 0; }
+  a { color: inherit; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+  .top { min-height: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; }
+  .identity { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .identity::before { content: ''; width: 12px; height: 16px; border: 2px solid var(--accent); border-radius: 4px; background: linear-gradient(var(--accent), var(--accent)) center bottom 2px / 4px 1px no-repeat; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  nav a { display: grid; align-items: center; min-height: 44px; text-decoration: none; color: var(--quiet); }
+  nav a:hover { text-decoration: underline; color: var(--accent); }
+  .hero { border-block: 1px solid var(--rule); background: var(--tint); }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: end; padding-block: 48px; }
+  .kicker, code { font: 12px/18px var(--mono); }
+  .kicker { color: var(--accent); letter-spacing: .11em; }
+  h1 { margin-block: 10px 12px; font-size: clamp(36px, 6vw, 64px); line-height: 1.1; letter-spacing: -.055em; }
+  .hero p, .hint { color: var(--quiet); }
+  .hero dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+  .hero dl div { border-left: 1px solid #b8cdbe; padding-inline: 14px 6px; }
+  .hero dt { font: 11px/18px var(--mono); color: var(--quiet); }
+  .hero dd { margin: 0; font-size: clamp(18px, 3vw, 32px); line-height: 1.3; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--accent); }
+  main { padding-block: 36px 64px; }
+  section + section { margin-top: 48px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+  h2 { font-size: 24px; line-height: 32px; }
+  h3 { font-size: 16px; line-height: 24px; }
+  .panel { border: 1px solid var(--rule); background: white; border-radius: 12px; overflow: hidden; }
+  .type-row { display: grid; grid-template-columns: 142px minmax(0, 1fr) 124px; gap: 8px 16px; align-items: center; padding: 13px 16px; }
+  .type-row + .type-row { border-top: 1px solid var(--rule); }
+  .type-row strong { color: var(--quiet); font-size: 13px; font-weight: 600; }
+  .type-row code { color: var(--quiet); }
+  .sample { color: var(--text); }
+  .page-title { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .section-title { font-size: 18px; line-height: 26px; font-weight: 600; }
+  .item-title { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .desc { color: var(--secondary); }
+  .label { font-weight: 600; }
+  .input-text { font-size: 16px; line-height: 24px; }
+  .meta { font-size: 12px; line-height: 18px; color: var(--assist); }
+  .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .swatch { display: grid; padding: 8px; }
+  .swatch i { height: 34px; background: var(--swatch); border: 1px solid #17292117; border-radius: 6px; }
+  .swatch figcaption { display: grid; gap: 2px; padding: 5px 2px 0; font-size: 13px; }
+  .palette-note { margin-top: 8px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .lab { background: var(--tint); }
+  .lab-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 10px 16px; border-bottom: 1px solid var(--rule); }
+  .choices { display: flex; align-items: center; gap: 4px; }
+  .choices button { min-width: 44px; min-height: 44px; border: 1px solid var(--rule); cursor: pointer; padding: 4px 8px; border-radius: 6px; background: white; color: var(--ink); font-family: var(--mono); font-size: 12px; }
+  .choices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+  .stage-body { padding: 16px; }
+  .viewport { width: min(100%, var(--demo-width, 390px)); margin-inline: auto; color: var(--text); background: var(--surface); border-radius: 12px; outline: 1px solid var(--rule); overflow: hidden; }
+  .slot { display: grid; padding: 16px; }
+  .slot + .slot { border-top: 1px solid var(--split); }
+  .slot > code { color: var(--accent); margin-bottom: 12px; }
+  .measure { width: 8px; height: var(--gap); margin-left: 6px; border-inline: 1px solid transparent; border-block: 1px solid #65947d; background: linear-gradient(#65947d,#65947d) center / 1px 100% no-repeat; }
+  .target-demo { display: flex; align-items: center; gap: 8px; }
+  .target { flex: 0 0 44px; width: 44px; height: 44px; border: 1px dashed #65947d; display: grid; place-items: center; border-radius: 8px; }
+  .target span { display: grid; place-items: center; width: 20px; height: 20px; line-height: 20px; font-size: 16px; border-radius: 50%; background: #e3efe6; color: var(--accent); }
+  .control { min-height: 44px; width: 100%; padding: 8px 12px; border: 1px solid var(--strong-border); border-radius: 8px; color: var(--text); background: white; }
+  .dock { background: white; border-top: 1px solid var(--split); padding: 12px 16px 0; }
+  .primary-sample { display: grid; place-items: center; min-height: 48px; border-radius: 8px; background: var(--brand); color: white; padding: 8px 12px; text-align: center; }
+  .safe { display: grid; place-items: center; min-height: 22px; text-align: center; margin: 12px -16px 0; background: repeating-linear-gradient(135deg, #e7f0e7 0 6px, #f2f6ef 6px 12px); color: var(--accent); }
+  .rules { padding: 16px; }
+  .rules dl { margin: 4px 0 0; }
+  .rules dt { font-weight: 600; padding-top: 8px; }
+  .rules dd { margin: 0; color: var(--quiet); padding: 2px 0 8px; }
+  .rules dd + dt { border-top: 1px solid var(--rule); }
+  .rules .hint { margin-top: 10px; font-size: 13px; }
+  .docs { padding: 16px; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+  .doc-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .doc-links a { color: var(--accent); display: grid; align-items: center; min-height: 44px; }
+  @media (max-width: 760px) {
+    .hero .wrap, .stage { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 32px); }
+    .top { padding-top: 8px; }
+    nav { gap: 0 14px; font-size: 13px; }
+    .hero .wrap { padding-block: 30px; }
+    main { padding-block: 24px 40px; }
+    section + section { margin-top: 36px; }
+    .type-row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; }
+    .type-row .sample { grid-column: 1 / -1; grid-row: 2; }
+    .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stage-body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="identity">设计基础 · H5</div>
+  <nav aria-label="规范目录">
+    <a href="#type">字体</a><a href="#color">颜色</a><a href="#space">触控与间距</a><a href="#docs">规范文档</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">ANT DESIGN MOBILE · V0.1</p>
+      <h1>H5 全局 UI 规范</h1>
+      <p>手机浏览器与 WebView 的浅色界面样张。</p>
+    </div>
+    <dl>
+      <div><dt>正文 / 行高</dt><dd>15 / 24</dd></div>
+      <div><dt>页面留白</dt><dd>16 px</dd></div>
+      <div><dt>触控目标</dt><dd>44 px</dd></div>
+    </dl>
+  </div>
+</div>
+<main class="wrap">
+  <section id="type" aria-labelledby="type-heading">
+    <div class="section-head"><h2 id="type-heading">字体排版</h2><p class="hint">实际字号、行高与字重</p></div>
+    <div class="panel">
+      <div class="type-row"><strong>页面标题</strong><div class="sample page-title">通知设置</div><code>24 / 32 · 600</code></div>
+      <div class="type-row"><strong>区块或导航标题</strong><div class="sample section-title">消息提醒</div><code>18 / 26 · 600</code></div>
+      <div class="type-row"><strong>小节或列表项标题</strong><div class="sample item-title">邮件通知</div><code>16 / 24 · 600</code></div>
+      <div class="type-row"><strong>说明</strong><div class="sample desc">选择你想接收的通知类型。</div><code>15 / 24 · 400</code></div>
+      <div class="type-row"><strong>正文</strong><div class="sample">设置会同步到已登录的设备。</div><code>15 / 24 · 400</code></div>
+      <div class="type-row"><strong>字段标签或正文强调</strong><div class="sample label">接收邮箱</div><code>15 / 24 · 600</code></div>
+      <div class="type-row"><strong>输入值</strong><div class="sample input-text">team@example.com</div><code>16 / 24 · 400</code></div>
+      <div class="type-row"><strong>按钮文字</strong><div class="sample item-title">保存设置</div><code>16 / 24 · 600</code></div>
+      <div class="type-row"><strong>辅助文字</strong><div class="sample meta">今天 10:30 更新</div><code>12 / 18 · 400</code></div>
+    </div>
+  </section>
+
+  <section id="color" aria-labelledby="color-heading">
+    <div class="section-head"><h2 id="color-heading">颜色角色</h2><p class="hint">桌面与 H5 共用颜色语义</p></div>
+    <div class="palette">
+      <figure class="panel swatch"><i style="--swatch:var(--brand)"></i><figcaption>品牌与链接<code>#0958D9</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--text)"></i><figcaption>主要文字<code>#1F1F1F</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--secondary)"></i><figcaption>次要文字<code>#595959</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--assist)"></i><figcaption>辅助文字<code>#666666</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--disabled)"></i><figcaption>禁用文字<code>#A6A6A6</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--canvas)"></i><figcaption>页面底色<code>#F5F5F5</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--surface)"></i><figcaption>内容底色<code>#FFFFFF</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--border)"></i><figcaption>普通边框<code>#D9D9D9</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--split)"></i><figcaption>分隔线<code>#ECECEC</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--success)"></i><figcaption>成功文字<code>#237804</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--warning)"></i><figcaption>警告文字<code>#874D00</code></figcaption></figure>
+      <figure class="panel swatch"><i style="--swatch:var(--error)"></i><figcaption>错误文字<code>#A8071A</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="space" aria-labelledby="space-heading">
+    <div class="section-head"><h2 id="space-heading">触控与组合间距</h2><p class="hint">基础档位 4 / 8 / 12 / 16 / 24 / 32 px</p></div>
+    <div class="stage">
+      <div class="panel lab">
+        <div class="lab-header">
+          <h3>宽度预览</h3>
+          <div class="choices" role="group" aria-label="样张宽度">
+            <button type="button" data-width="320" aria-pressed="false">320</button>
+            <button type="button" data-width="390" aria-pressed="true">390</button>
+            <button type="button" data-width="430" aria-pressed="false">430</button>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="viewport">
+            <div class="slot">
+              <code>页面标题 ↔ 说明 · 8px</code>
+              <p class="page-title">管理工作区的消息提醒</p>
+              <div class="measure" style="--gap:8px" aria-hidden="true"></div>
+              <p class="desc">选择适合你的通知渠道与频率，设置会同步到已登录的设备。</p>
+            </div>
+            <div class="slot">
+              <code>区块标题 ↔ 说明 · 4px</code>
+              <p class="section-title">接收频率</p>
+              <div class="measure" style="--gap:4px" aria-hidden="true"></div>
+              <p class="desc">决定什么时候发送摘要。</p>
+            </div>
+            <div class="slot">
+              <code>控件 ≥ 44px · 标签和提示各 8px</code>
+              <label class="label" for="example-email">接收邮箱</label>
+              <div class="measure" style="--gap:8px" aria-hidden="true"></div>
+              <input class="control input-text" id="example-email" type="email" value="team@example.com" aria-describedby="example-help">
+              <div class="measure" style="--gap:8px" aria-hidden="true"></div>
+              <p class="meta" id="example-help">用于接收工作区的通知摘要。</p>
+            </div>
+            <div class="slot">
+              <code>图标 20px · 点击盒 44px · 文字间距 8px</code>
+              <div class="target-demo"><span class="target" aria-hidden="true"><span>✓</span></span><span>已添加接收渠道</span></div>
+            </div>
+            <div class="dock">
+              <div class="item-title primary-sample">关键主按钮 · 高度 ≥ 48px</div>
+              <div class="safe"><code>系统安全区占位示意</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel rules" aria-labelledby="rules-heading">
+        <h3 id="rules-heading">移动端默认值</h3>
+        <dl>
+          <dt>内容左右各留 16px</dt>
+          <dd>标题、说明和表单沿同一条起始线。窄屏允许文字换行和操作堆叠。</dd>
+          <dt>相邻字段组 16px，独立区块 24px</dt>
+          <dd>同一字段内，标签到输入框、输入框到提示各为 8px。</dd>
+          <dt>控件圆角 8px，容器圆角 12px</dt>
+          <dd>用控件完整的点击盒衡量触控尺寸。</dd>
+          <dt>底栏空间按实际机型计算</dt>
+          <dd>底栏需要时另加系统安全区。软键盘打开后，字段、错误提示和必要操作仍可进入可视区域。</dd>
+        </dl>
+        <p class="hint" id="preview-size" role="status">容器可用宽度 390px</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="docs" class="panel docs" aria-labelledby="docs-heading">
+    <h2 id="docs-heading">规范文档</h2>
+    <div class="doc-links"><a href="./h5-foundations.md">H5 Markdown</a><a href="./ui-foundations.html">桌面 HTML</a></div>
+  </section>
+</main>
+<script>
+  const choices = Array.from(document.querySelectorAll('[data-width]'));
+  const viewport = document.querySelector('.viewport');
+  const previewSize = document.getElementById('preview-size');
+  const observer = new ResizeObserver(([entry]) => {
+    previewSize.textContent = '容器可用宽度 ' + Math.round(entry.contentRect.width) + 'px';
+  });
+  observer.observe(viewport);
+
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      viewport.style.setProperty('--demo-width', button.dataset.width + 'px');
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+    });
+  }
+</script>
+</body>
+</html>

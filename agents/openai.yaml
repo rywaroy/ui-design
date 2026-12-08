@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI 设计"
+  short_description: "设计 Web 与 H5 页面的布局、视觉层级和组件，并分析已有界面作为参考"
