@@ -46,9 +46,32 @@
 | 警告文字 | `#874D00` | `colorWarningText` | 警告状态 |
 | 错误文字 | `#A8071A` | `colorErrorText` | 错误状态 |
 
-- 同属一个任务的内容可以共用一块表面。先用对齐和间距建立分组，仍需要边界时加分隔线或描边。普通内容容器默认平面，浮层沿用 Ant Design 的阴影。
+- 同属一个任务的内容可以共用一块表面。先用对齐和间距建立分组，仍需要边界时加分隔线或描边。普通内容容器默认平面，浮层按下表选择阴影。
 - 单纯的视觉分隔可以使用浅灰线。当控件依靠边界才能被识别时，关键边界与相邻颜色的对比度至少为 `3:1`。在白色和本规范的浅灰底上可以用 `#898989` 作为加强边界的起点。
 - 成功、警告和错误配合可读的状态词。正文内链接连续出现在普通文本中时，使用下划线标识。
+
+### 默认阴影层级
+
+按表面与下方内容的空间关系选档。同一平面用留白与分隔线组织信息；表面覆盖其他内容时，只在承载整块浮层的外壳绘制阴影。分层方法参考 [Atlassian Elevation](https://atlassian.design/foundations/elevation/)，多层投影与主题映射参考 [Ant Design 阴影配置](https://github.com/ant-design/ant-design/blob/master/DESIGN.md)。
+
+| 层级 | 桌面场景 | 默认配置 |
+| --- | --- | --- |
+| 平面 | 页面、静态卡片、表格和浮层内的内容分组 | `none` |
+| 微抬 | 吸顶工具栏与滚入其下方的内容发生重叠 | `boxShadowTertiary` |
+| 浮层 | 下拉菜单、气泡面板、居中对话框 | `boxShadow`、`boxShadowSecondary` |
+
+**双层投影。** 近层用小偏移和短模糊勾出贴近表面的边缘，远层用更大偏移、更宽模糊和更低不透明度表现悬浮距离。浅色主题取高度参数 `h`，微抬为 `1px`，浮层为 `3px`。两层的水平偏移均为零，近层的纵向偏移和模糊半径分别为 `h`、`2h`，远层为 `3h`、`6h`。远层用 `-h` 扩张半径收紧边缘。升高层级时只改变尺寸，两层不透明度分别固定为 10% 和 6%。
+
+将计算结果集中放在应用的 `ConfigProvider` 主题中，作为浅色页面的默认阴影配置。自定义浮层读取同名主题 Token。
+
+```tsx
+const raised = '0 1px 2px 0 rgb(0 0 0 / 10%), 0 3px 6px -1px rgb(0 0 0 / 6%)';
+const overlay = '0 3px 6px 0 rgb(0 0 0 / 10%), 0 9px 18px -3px rgb(0 0 0 / 6%)';
+
+const theme = {
+  token: { boxShadowTertiary: raised, boxShadowSecondary: overlay, boxShadow: overlay },
+};
+```
 
 ## 间距与对齐
 
