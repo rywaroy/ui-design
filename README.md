@@ -19,6 +19,10 @@
 | 桌面 | [Markdown](./ui-foundations.md) | [HTML](./ui-foundations.html) |
 | H5 | [Markdown](./h5-foundations.md) | [HTML](./h5-foundations.html) |
 
+## 交互细节与终稿检查
+
+当项目规范和已有组件尚未明确具体做法时，技能会从 [UI Notes 索引](https://ui.im0o.top/llms.txt) 按需选读单条案例，提炼适用于当前页面的检查项。比如弹窗内嵌菜单时，可以参考[弹层逐层关闭](https://ui.im0o.top/cases/layered-dismiss-stack.md)确定 Esc 的行为。
+
 ## 逐页分析
 
 按[逐页分析流程](references/page-analysis/workflow.md)分析截图、设计稿或可访问页面。单页说明主要任务、内容分区和操作入口，多页按页面与状态组织观察结果。
